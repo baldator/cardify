@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "user-logo",
+      "description": "Professional minimalist company logo",
+      "imageUrl": "https://picsum.photos/seed/cardify-logo/200/200",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "profile-pic",
+      "description": "Professional headshot for business card",
+      "imageUrl": "https://picsum.photos/seed/cardify-profile/400/400",
+      "imageHint": "professional headshot"
+    }
+  ]
+}
