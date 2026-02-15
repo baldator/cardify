@@ -16,6 +16,10 @@ export function CardPreview({ data }: CardPreviewProps) {
   const profilePlaceholder = PlaceHolderImages.find(img => img.id === 'profile-pic');
   const logoPlaceholder = PlaceHolderImages.find(img => img.id === 'user-logo');
 
+  // Ensure we don't pass empty strings to Image src
+  const logoSrc = data.logoUrl && data.logoUrl.trim() !== "" ? data.logoUrl : (logoPlaceholder?.imageUrl || null);
+  const profileSrc = data.profileUrl && data.profileUrl.trim() !== "" ? data.profileUrl : (profilePlaceholder?.imageUrl || null);
+
   return (
     <div className="flex flex-col items-center justify-center w-full max-w-sm mx-auto perspective-1000">
       <Card className="relative w-full aspect-[5/8] overflow-hidden shadow-2xl transition-all duration-500 hover:rotate-y-12 border-none rounded-3xl group">
@@ -30,18 +34,24 @@ export function CardPreview({ data }: CardPreviewProps) {
           {/* Header Section */}
           <div className="flex justify-between items-start mb-12">
             <div className="w-16 h-16 relative overflow-hidden rounded-xl shadow-sm bg-white p-2">
-              <Image 
-                src={data.logoUrl || logoPlaceholder?.imageUrl || ""} 
-                alt="Logo"
-                width={64}
-                height={64}
-                className="object-contain"
-              />
+              {logoSrc ? (
+                <Image 
+                  src={logoSrc} 
+                  alt="Logo"
+                  width={64}
+                  height={64}
+                  className="object-contain"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-secondary rounded-lg">
+                  <Building2 className="w-8 h-8 text-muted-foreground/40" />
+                </div>
+              )}
             </div>
-            {data.profileUrl || profilePlaceholder?.imageUrl ? (
+            {profileSrc ? (
               <div className="w-20 h-20 relative overflow-hidden rounded-full border-4 border-white shadow-md">
                 <Image 
-                  src={data.profileUrl || profilePlaceholder?.imageUrl || ""} 
+                  src={profileSrc} 
                   alt="Profile"
                   fill
                   className="object-cover"
