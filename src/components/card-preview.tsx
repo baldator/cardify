@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -16,9 +15,20 @@ export function CardPreview({ data }: CardPreviewProps) {
   const profilePlaceholder = PlaceHolderImages.find(img => img.id === 'profile-pic');
   const logoPlaceholder = PlaceHolderImages.find(img => img.id === 'user-logo');
 
-  // Ensure we don't pass empty strings to Image src
-  const logoSrc = data.logoUrl && data.logoUrl.trim() !== "" ? data.logoUrl : (logoPlaceholder?.imageUrl || null);
-  const profileSrc = data.profileUrl && data.profileUrl.trim() !== "" ? data.profileUrl : (profilePlaceholder?.imageUrl || null);
+  // Safely determine valid sources. 
+  // We prefer the user-provided URL, fallback to a placeholder, and return null if neither is valid.
+  const getValidSrc = (url: string | undefined | null, placeholder: string | undefined) => {
+    if (url && typeof url === 'string' && url.trim() !== "") {
+      return url;
+    }
+    if (placeholder && typeof placeholder === 'string' && placeholder.trim() !== "") {
+      return placeholder;
+    }
+    return null;
+  };
+
+  const logoSrc = getValidSrc(data.logoUrl, logoPlaceholder?.imageUrl);
+  const profileSrc = getValidSrc(data.profileUrl, profilePlaceholder?.imageUrl);
 
   return (
     <div className="flex flex-col items-center justify-center w-full max-w-sm mx-auto perspective-1000">
@@ -57,7 +67,11 @@ export function CardPreview({ data }: CardPreviewProps) {
                   className="object-cover"
                 />
               </div>
-            ) : null}
+            ) : (
+              <div className="w-20 h-20 relative overflow-hidden rounded-full border-4 border-white shadow-md bg-secondary flex items-center justify-center">
+                <Building2 className="w-10 h-10 text-muted-foreground/20" />
+              </div>
+            )}
           </div>
 
           {/* Identity Section */}
@@ -77,7 +91,7 @@ export function CardPreview({ data }: CardPreviewProps) {
                 <div className="p-2 rounded-lg bg-secondary text-primary">
                   <Mail className="w-4 h-4" />
                 </div>
-                <p className="text-sm font-medium">{data.email}</p>
+                <p className="text-sm font-medium truncate max-w-[200px]">{data.email}</p>
               </div>
             )}
             {data.phone && (
@@ -93,7 +107,7 @@ export function CardPreview({ data }: CardPreviewProps) {
                 <div className="p-2 rounded-lg bg-secondary text-primary">
                   <Globe className="w-4 h-4" />
                 </div>
-                <p className="text-sm font-medium">{data.website}</p>
+                <p className="text-sm font-medium truncate max-w-[200px]">{data.website}</p>
               </div>
             )}
             {data.address && (
