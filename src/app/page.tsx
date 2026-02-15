@@ -8,6 +8,7 @@ import { SharePanel } from '@/components/share-panel';
 import { defaultCardData, BusinessCardData } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Toaster } from '@/components/ui/toaster';
+import Link from 'next/link';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -33,17 +34,17 @@ export default function Home() {
       {/* Top Navigation */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 group cursor-pointer" onClick={() => setActiveStep('design')}>
+          <Link href="/" className="flex items-center gap-2 group cursor-pointer">
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground group-hover:rotate-12 transition-transform duration-300">
               <CreditCard className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
               Cardify
             </h1>
-          </div>
+          </Link>
           
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">How it Works</a>
+            <Link href="/how-it-works" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">How it Works</Link>
             <a href="#" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">Pricing</a>
             <a href="#" className="text-sm font-medium text-foreground/70 hover:text-primary transition-colors">Resources</a>
           </nav>
