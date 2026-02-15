@@ -33,7 +33,7 @@ export default function Home() {
       {/* Top Navigation */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 group cursor-pointer">
+          <div className="flex items-center gap-2 group cursor-pointer" onClick={() => setActiveStep('design')}>
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-primary-foreground group-hover:rotate-12 transition-transform duration-300">
               <CreditCard className="w-5 h-5" />
             </div>
@@ -50,7 +50,7 @@ export default function Home() {
 
           <div className="flex items-center gap-4">
             <Button variant="ghost" size="sm" className="hidden sm:flex">Log In</Button>
-            <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6">
+            <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6" onClick={() => setActiveStep('design')}>
               Get Started
             </Button>
             <Button variant="ghost" size="icon" className="md:hidden">
@@ -67,17 +67,17 @@ export default function Home() {
           {/* Left Sidebar Navigation (Desktop) */}
           <aside className="hidden lg:block lg:col-span-1">
             <div className="sticky top-24 flex flex-col gap-6">
-              <Button variant="ghost" size="icon" className={`w-12 h-12 rounded-2xl ${activeStep === 'design' ? 'bg-primary text-primary-foreground' : 'bg-white/50'}`} onClick={() => setActiveStep('design')}>
+              <Button variant="ghost" size="icon" className={`w-12 h-12 rounded-2xl transition-all ${activeStep === 'design' ? 'bg-primary text-primary-foreground shadow-lg' : 'bg-white/50 hover:bg-white'}`} onClick={() => setActiveStep('design')}>
                 <LayoutDashboard className="w-5 h-5" />
               </Button>
-              <Button variant="ghost" size="icon" className={`w-12 h-12 rounded-2xl ${activeStep === 'share' ? 'bg-primary text-primary-foreground' : 'bg-white/50'}`} onClick={() => setActiveStep('share')}>
+              <Button variant="ghost" size="icon" className={`w-12 h-12 rounded-2xl transition-all ${activeStep === 'share' ? 'bg-primary text-primary-foreground shadow-lg' : 'bg-white/50 hover:bg-white'}`} onClick={() => setActiveStep('share')}>
                 <Share2 className="w-5 h-5" />
               </Button>
-              <Button variant="ghost" size="icon" className="w-12 h-12 rounded-2xl bg-white/50">
+              <Button variant="ghost" size="icon" className="w-12 h-12 rounded-2xl bg-white/50 hover:bg-white">
                 <Settings className="w-5 h-5" />
               </Button>
               <div className="mt-auto">
-                <Button variant="ghost" size="icon" className="w-12 h-12 rounded-2xl bg-white/50">
+                <Button variant="ghost" size="icon" className="w-12 h-12 rounded-2xl bg-white/50 hover:bg-white">
                   <HelpCircle className="w-5 h-5" />
                 </Button>
               </div>
@@ -92,10 +92,12 @@ export default function Home() {
                 Digital Builder
               </div>
               <h2 className="text-4xl font-extrabold tracking-tight text-primary">
-                Craft your professional identity
+                {activeStep === 'design' ? 'Craft your professional identity' : 'Share your professional brand'}
               </h2>
               <p className="text-muted-foreground max-w-lg">
-                Design a stunning digital business card that captures your brand and makes networking effortless.
+                {activeStep === 'design' 
+                  ? 'Design a stunning digital business card that captures your brand and makes networking effortless.'
+                  : 'Your professional card is ready. Share it with your network via QR code or save it to your phone.'}
               </p>
             </div>
 
@@ -111,7 +113,7 @@ export default function Home() {
               </div>
             ) : (
               <div className="bg-white/40 backdrop-blur-md p-8 rounded-3xl border border-white/60 shadow-xl shadow-primary/5">
-                <SharePanel />
+                <SharePanel data={cardData} />
                 <div className="mt-8 pt-6 border-t border-border flex justify-start">
                   <Button variant="outline" size="lg" className="rounded-2xl px-8" onClick={() => setActiveStep('design')}>
                     Back to Design
